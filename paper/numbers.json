@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "fair",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "positive",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "premium": {
+      "auxiliary": false,
+      "key": "premium",
+      "note": "Exact one-period premium",
+      "ratio": null,
+      "raw": "2/5",
+      "tex": "2/5",
+      "word": null
+    }
+  }
+}
