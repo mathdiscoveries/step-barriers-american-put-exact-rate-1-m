@@ -1,0 +1,387 @@
+{
+  "schema_version": 2,
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "discipline": "econ-finance",
+  "sources_sha256": "ce269fb55515b7a294380d1df5ce37b6fb274d844fdc84082b335e5d613bb83e",
+  "scope": {
+    "axiom_reports": 491,
+    "specification_definitions": 18,
+    "compared_theorems": 7,
+    "supporting": 484,
+    "note": "StepBarriersAmericanPutExactRate1M/Verify.lean runs #print axioms on 491 declarations: the 7 compared theorems and 484 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "is_main": true,
+      "informal_statement": "We prove that in reciprocal binomial stock models, a barrier with m constant steps, fixed in advance, loses at most C/m of the extra value of early exercise, with C the same for every horizon, volatility, interest rate and strike. The order 1/m is optimal: the worst-case loss is at least (π−o(1))/m.",
+      "lean_theorem": "StepBarriersAmericanPutExactRate1M.m_step_barrier_loss",
+      "lean_statement_sha256": "ba529edeb6fb6c9e0dd6aaaf0cf49846737a0c338ee2556ac8b3b03916d3d17f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Matches both parts of the headline claim in full, as confirmed by the backtranslation. The first conjunct gives one universal C > 0 such that amer - bestStep m <= (C / m) * (amer - euro) for all m, N >= 1, 1 < R < u, and K > 0 (covering zero-premium models in undivided form). The second conjunct gives, for every epsilon > 0 and all sufficiently large m >= M >= 1, an admissible positive-premium model with amer - bestStep m >= ((pi - epsilon) / m) * (amer - euro). No external published theorems are assumed as premises."
+    },
+    {
+      "id": "C2",
+      "is_main": false,
+      "informal_statement": "\"A = max E[Z_τ] over all stopping times τ with values in {0,…,N}\" and \"Always E_N ≤ J_m ≤ A.\"",
+      "lean_theorem": "StepBarriersAmericanPutExactRate1M.value_order",
+      "lean_statement_sha256": "6f3215283ca9c02ab2c2949864672bb203f5dacbde136a8403d48d2ec8f83ae4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "StepBarriersAmericanPutExactRate1M.Sanity.value_order_witness",
+      "justification": "For all m, N >= 1, 1 < R < u, and K > 0, proves IsGreatest {x | exists tau, IsStopping tau and x = value u R K tau} (amer N u R K) (so amer is an attained maximum, not merely a supremum) and euro <= bestStep m <= amer. Matches the backtranslation and source statement exactly, with outer hypotheses witnessed by Sanity.value_order_witness. No external published theorems are assumed as premises."
+    },
+    {
+      "id": "C3",
+      "is_main": true,
+      "informal_statement": "For all integers m, N ≥ 1, all real 1 < R < u and all K > 0, A − J_m ≤ (e^2400 / m) (A − E_N).",
+      "lean_theorem": "StepBarriersAmericanPutExactRate1M.uniform_loss_bound",
+      "lean_statement_sha256": "7774cd3e075b2edf2b92f1b9361e8f46776fb39e6868f68aa0a0d9910f66b1da",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "StepBarriersAmericanPutExactRate1M.Sanity.uniform_loss_bound_witness",
+      "justification": "States amer N u R K - bestStep m N u R K <= Real.exp 2400 / m * (amer N u R K - euro N u R K) for all m, N >= 1, 1 < R < u, and K > 0, matching the quantifier structure, constant exp 2400, and undivided form verbatim. Outer hypotheses are witnessed by Sanity.uniform_loss_bound_witness. No external published theorems are assumed as premises."
+    },
+    {
+      "id": "C4",
+      "is_main": true,
+      "informal_statement": "For every m ≥ 1, ρ_m ≤ c_m ≤ 1 − e^(−3)/m, and liminf_{m→∞} m (1 − ρ_m) ≥ liminf_{m→∞} m (1 − c_m) ≥ π. Hence e^(−3)/m ≤ 1 − ρ_m ≤ e^2400/m for every m ≥ 1.",
+      "lean_theorem": "StepBarriersAmericanPutExactRate1M.worst_case_share",
+      "lean_statement_sha256": "580b2e14e83d9ae7a0337abdd0f27665eb54a550b119b96c817cfddf8acf74a6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Proves all four finite-m inequalities (rho m <= stepConst m, stepConst m <= 1 - exp(-3)/m, exp(-3)/m <= 1 - rho m, 1 - rho m <= exp(2400)/m for every m >= 1) and both asymptotic lower-limit inequalities in EReal (pi <= liminf m*(1 - stepConst m) <= liminf m*(1 - rho m)). Because the finite-m inequalities bound both sequences inside [exp(-3), exp(2400)] for all m >= 1, the EReal lower limits are finite reals agreeing with the standard real liminf. No external published theorems are assumed as premises."
+    },
+    {
+      "id": "C5",
+      "is_main": false,
+      "informal_statement": "For example c_1 = 2/e².",
+      "lean_theorem": "StepBarriersAmericanPutExactRate1M.stepConst_one",
+      "lean_statement_sha256": "e507e8e3ffb358a7ded04adea99b3c0de2637268a6691bdd44f74ec3de4db08d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Proves the exact identity stepConst 1 = 2 / Real.exp 2, matching c_1 = 2/e^2 with positive denominator. No external published theorems are assumed as premises."
+    },
+    {
+      "id": "C6",
+      "is_main": true,
+      "informal_statement": "For every natural number n, including zero, let u = exp(e^(−n)) and R = cosh(e^(−n)). Then 1 < R < u and q = 1/2. For even n ≥ 2 let N = n^6 and K = u^(−n^4). As n → ∞ through the even integers, A > E_N for all large n and (J_m − E_N)/(A − E_N) → c_m for every fixed m ≥ 1, while (J_1^0 − E_N)/(A − E_N) → 0. In particular the start date cannot be dropped: a constant barrier active from time 0 guarantees no positive share of the premium.",
+      "lean_theorem": "StepBarriersAmericanPutExactRate1M.explicit_family",
+      "lean_statement_sha256": "edf2bc1b6e3588be1a9e2a1d06dad19287dcf2e639fe115fd4ff09eb3bcb2904",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "Proves all five clauses: (1) 1 < familyR n < familyU n and upProb (familyU n) (familyR n) = 1/2 for every n : Nat (including n = 0); (2) eventual strict positivity euro < amer along even n = 2*k as k -> infinity (so N = (2*k)^6 >= 1 on the tail); (3) Tendsto of premiumShare (bestStep m ...) to stepConst m along n = 2*k for every m >= 1; (4) Tendsto of premiumShare (bestStepAtZero ...) to 0 along n = 2*k; and (5) for every c > 0, an admissible positive-premium model with bestStepAtZero - euro < c * (amer - euro). Matches the backtranslation and source statement verbatim. No external published theorems are assumed as premises."
+    },
+    {
+      "id": "C7",
+      "is_main": false,
+      "informal_statement": "\"a uniform positive share for a single delayed barrier\". For all integers N ≥ 1, all real 1 < R < u and all K > 0, A − E_N ≤ 2⌈2e^2400⌉(J_1 − E_N).",
+      "lean_theorem": "StepBarriersAmericanPutExactRate1M.single_delayed_barrier_share",
+      "lean_statement_sha256": "455138cc688a3ac2db221bec5698db8e9aaf14c16bfb344aa91c8f3583d6d4b3",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "StepBarriersAmericanPutExactRate1M.Sanity.single_delayed_barrier_share_witness",
+      "justification": "Proves amer N u R K - euro N u R K <= 2 * Nat.ceil (2 * Real.exp 2400) * (bestStep 1 N u R K - euro N u R K) for all N >= 1, 1 < R < u, and K > 0 in undivided form, matching claim C7 verbatim. Outer hypotheses are witnessed by Sanity.single_delayed_barrier_share_witness. No external published theorems are assumed as premises."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.amer",
+      "kind": "junk_value_api",
+      "justification": "Real.sSup is taken over the nonempty finite set of stopping-time values (containing fun _ => N). amer_isGreatest and value_order prove amer is an attained maximum, ruling out any Real.sSup fallback value."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.bestStep",
+      "kind": "junk_value_api",
+      "justification": "Real.sSup is taken over a set that is nonempty (witnessed by a = fun _ => N, b = fun _ => 0 giving euro) and bounded above by amer (proved in euro_le_bestStep and bestStep_le_amer), ruling out any fallback value."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.bestStepAtZero",
+      "kind": "junk_value_api",
+      "justification": "Real.sSup is taken over a set that is nonempty (witnessed by b = 0) and bounded above by amer (proved via bestStepAtZero_le_bestStep and bestStep_le_amer), ruling out any fallback value."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.explicit_family",
+      "kind": "division_operator",
+      "justification": "The division 1 / 2 in the statement has constant nonzero denominator 2."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.explicit_family",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag; the subtraction bestStepAtZero N u R K - euro N u R K and amer N u R K - euro N u R K is in Real, not Nat."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.m_step_barrier_loss",
+      "kind": "division_operator",
+      "justification": "Both divisions C / (m : Real) and (Real.pi - epsilon) / (m : Real) are guarded by 1 <= m (directly in the first conjunct and via 1 <= M <= m in the second), guaranteeing a positive denominator."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.m_step_barrier_loss",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag; all subtractions in m_step_barrier_loss are in Real, not Nat."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.payoff",
+      "kind": "division_operator",
+      "justification": "The real inverse (R ^ t)⁻¹ is evaluated under the hypothesis 1 < R in every model theorem and in shares, so R ^ t > 0 and zero inversion cannot occur in any admissible model."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.payoff",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag; K - stock u w t is subtraction in Real, not Nat."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.premiumShare",
+      "kind": "division_operator",
+      "justification": "Division by amer - euro is guarded by euro < amer inside shares, and by the proved eventual positivity forall_f k in atTop, euro < amer in explicit_family (so any early indices where amer = euro do not affect the Filter.Tendsto limits)."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.premiumShare",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag; both subtractions J - euro and amer - euro are in Real, not Nat."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.rho",
+      "kind": "junk_value_api",
+      "justification": "Real.sInf is applied to shares m, which is bounded below by 0 for all m (shares_bddBelow) and nonempty for every m >= 1 (Sanity.shares_holds, exists_family_share). In worst_case_share, finite-m inequalities require 1 <= m and liminf is along Filter.atTop, so m = 0 never affects any theorem."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.single_delayed_barrier_share",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag; amer - euro and bestStep 1 - euro are subtractions in Real, not Nat. Moreover Nat.ceil (2 * Real.exp 2400) has a strictly positive argument."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.stepConst",
+      "kind": "division_operator",
+      "justification": "The division 1 / 2 inside the sum has constant nonzero denominator 2."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.stepConst",
+      "kind": "junk_value_api",
+      "justification": "Real.sSup is taken over a set that is nonempty (v = fun _ => 0 gives 0) and bounded above by 1 (step_sum_le_one, Sanity.stepConst_holds), ruling out any fallback value."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.stepConst",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag; v i.succ ^ 2 - v i.castSucc ^ 2 is subtraction in Real, not Nat."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.stepConst_one",
+      "kind": "division_operator",
+      "justification": "The denominator Real.exp 2 in 2 / Real.exp 2 is strictly positive."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.stepTime",
+      "kind": "junk_value_api",
+      "justification": "Nat.sInf is applied to {t : Nat | t = N or ...}, which always contains N (stepTime_mem), so it is nonempty and Nat.sInf always returns its true minimum <= N."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.stock",
+      "kind": "division_operator",
+      "justification": "The real inverse u⁻¹ is evaluated under 1 < R < u in every model theorem and in shares, so u > 1 > 0 and zero inversion cannot occur in any admissible model."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.uniform_loss_bound",
+      "kind": "division_operator",
+      "justification": "The division Real.exp 2400 / (m : Real) is guarded by hm : 1 <= m, guaranteeing a positive denominator."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.uniform_loss_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag; amer - bestStep and amer - euro are subtractions in Real, not Nat."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.upProb",
+      "kind": "division_operator",
+      "justification": "Both u⁻¹ and division by u - u⁻¹ are guarded by 1 < R < u in every model theorem and in shares, so u > 1 and u - u⁻¹ > 0."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.weight",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag; 1 - upProb u R is subtraction in Real, not Nat."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.worst_case_share",
+      "kind": "division_operator",
+      "justification": "Both divisions Real.exp (-3) / (m : Real) and Real.exp 2400 / (m : Real) are guarded by 1 <= m, guaranteeing a positive denominator."
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.worst_case_share",
+      "kind": "nat_truncating_sub",
+      "justification": "Static-only flag; all subtractions in worst_case_share (1 - exp(-3)/m, 1 - rho m, 1 - stepConst m) are in Real, not Nat."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.upProb",
+      "discipline": "econ-finance",
+      "canonical_reference": "Cox, Ross, and Rubinstein (1979), \"Option Pricing: A Simplified Approach\", Journal of Financial Economics 7(3), pp. 229-263; Shreve (2004), Stochastic Calculus for Finance I: The Binomial Asset Pricing Model, Springer, Chapter 1; stated in the Model section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines upProb u R as (R - u⁻¹) / (u - u⁻¹) for arbitrary real u and R with no hypotheses on u or R. In Lean's Real, u⁻¹ evaluates to 0 at u = 0 and division by u - u⁻¹ evaluates to 0 when u - u⁻¹ = 0 (u in {-1, 0, 1}). The model theorems (value_order, uniform_loss_bound, single_delayed_barrier_share, m_step_barrier_loss) and shares assume 1 < R and R < u, under which upProb_pos and upProb_lt_one place upProb u R in (0, 1)."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.stock",
+      "discipline": "econ-finance",
+      "canonical_reference": "Cox, Ross, and Rubinstein (1979), \"Option Pricing: A Simplified Approach\", Journal of Financial Economics 7(3), pp. 229-263; Shreve (2004), Stochastic Calculus for Finance I: The Binomial Asset Pricing Model, Springer, Chapter 1; stated in the Model section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines stock u w t as the product over i : Fin N of (if i.val < t then (if w i then u else u⁻¹) else 1), assuming nothing about N, u, w, or t. At t = 0 the product is 1, and for t >= N every index i : Fin N satisfies i.val < t so stock u w t is constant for t >= N. At u = 0, Lean's real inverse u⁻¹ evaluates to 0. The theorems value_order, uniform_loss_bound, single_delayed_barrier_share, and m_step_barrier_loss assume 1 <= N and 1 < R < u (giving 0 < u and stock_pos)."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.weight",
+      "discipline": "econ-finance",
+      "canonical_reference": "Shreve (2004), Stochastic Calculus for Finance I: The Binomial Asset Pricing Model, Springer, Chapter 1; stated in the Model section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines weight u R w as the product over i : Fin N of (if w i then upProb u R else 1 - upProb u R), assuming nothing about N, u, R, or w. For arbitrary u and R, individual factors need not lie in [0, 1]; sum_weight proves the weights sum to 1 for all N, u, R, while weight_nonneg assumes 1 < R and R < u (as in value_order, uniform_loss_bound, and single_delayed_barrier_share)."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.payoff",
+      "discipline": "econ-finance",
+      "canonical_reference": "Cox, Ross, and Rubinstein (1979), \"Option Pricing: A Simplified Approach\", Journal of Financial Economics 7(3), pp. 229-263; Shreve (2004), Stochastic Calculus for Finance I: The Binomial Asset Pricing Model, Springer, Chapter 4; stated in the Model section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines payoff u R K w t as (R ^ t)⁻¹ * max (K - stock u w t) 0 for arbitrary N, u, R, K, w, and t with no hypotheses. In Lean's Real, (R ^ t)⁻¹ evaluates to 0 if R = 0 and t > 0. The theorems value_order, uniform_loss_bound, single_delayed_barrier_share, and m_step_barrier_loss assume 1 < R, R < u, and 0 < K."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.value",
+      "discipline": "econ-finance",
+      "canonical_reference": "Shreve (2004), Stochastic Calculus for Finance I: The Binomial Asset Pricing Model, Springer, Chapter 4; stated in the Model section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines value u R K tau as the finite sum over w : Fin N -> Bool of weight u R w * payoff u R K w (tau w), assuming nothing about N, u, R, K, or the function tau : (Fin N -> Bool) -> Nat. In particular, tau is not constrained to be bounded by N or adapted in this definition itself."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.IsStopping",
+      "discipline": "econ-finance",
+      "canonical_reference": "Shreve (2004), Stochastic Calculus for Finance I: The Binomial Asset Pricing Model, Springer, Chapter 4; stated in the Model section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines IsStopping tau for tau : (Fin N -> Bool) -> Nat as the conjunction of (forall w, tau w <= N) and adaptedness: whenever two paths w and w' agree on every i : Fin N with i.val < tau w, one has tau w' = tau w. Assumes nothing about N (for N = 0, tau w <= 0 forces tau identically 0)."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.euro",
+      "discipline": "econ-finance",
+      "canonical_reference": "Cox, Ross, and Rubinstein (1979), \"Option Pricing: A Simplified Approach\", Journal of Financial Economics 7(3), pp. 229-263; Shreve (2004), Stochastic Calculus for Finance I: The Binomial Asset Pricing Model, Springer, Chapter 1; stated in the Model section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines euro N u R K as value (N := N) u R K (fun _ => N), evaluating the constant exercise date N for arbitrary N, u, R, and K with no hypotheses. The theorems value_order, uniform_loss_bound, and single_delayed_barrier_share assume 1 <= N, 1 < R, R < u, and 0 < K."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.amer",
+      "discipline": "econ-finance",
+      "canonical_reference": "Cox, Ross, and Rubinstein (1979), \"Option Pricing: A Simplified Approach\", Journal of Financial Economics 7(3), pp. 229-263; Shreve (2004), Stochastic Calculus for Finance I: The Binomial Asset Pricing Model, Springer, Chapter 4; stated in the Model section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines amer N u R K as sSup {x : Real | exists tau : (Fin N -> Bool) -> Nat, IsStopping tau and x = value u R K tau}, assuming nothing about N, u, R, or K. Although Lean's Real.sSup returns 0 on empty or unbounded-above sets, amer_isGreatest proves that this set is nonempty and finite and that amer N u R K is its greatest element for all N, u, R, and K."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.stepTime",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work (m-step barriers section).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines stepTime u a b w as Nat.sInf {t : Nat | t = N or (t < N and exists i : Fin m, a i <= t and (forall j : Fin m, a j <= t -> j <= i) and stock u w t <= b i)}, assuming nothing about N, m, u, a, b, or w (a need not be monotone or bounded by N, and b need not be nonnegative). Because t = N always belongs to the set, Nat.sInf never falls back to the empty-set default 0 and always returns the least element <= N (returning N whenever m = 0)."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.bestStep",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work (m-step barriers section).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines bestStep m N u R K as sSup {x : Real | exists (a : Fin m -> Nat) (b : Fin m -> Real), Monotone a and (forall i, a i <= N) and (forall i, 0 <= b i) and x = value (N := N) u R K (stepTime u a b)}, assuming nothing about m, N, u, R, or K. Thresholds b are required to be nonnegative but need not be monotone. Lean's Real.sSup returns 0 on empty or unbounded-above sets; here a = fun _ => N and b = fun _ => 0 witness nonemptiness and bestStep_le_amer establishes an upper bound for all m, N, u, R, and K."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.bestStepAtZero",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work (m-step barriers section).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines bestStepAtZero N u R K as sSup {x : Real | exists b : Real, 0 <= b and x = value (N := N) u R K (stepTime u (fun _ : Fin 1 => 0) (fun _ => b))}, assuming nothing about N, u, R, or K. Lean's Real.sSup returns 0 on empty or unbounded-above sets; here b = 0 witnesses nonemptiness and bestStepAtZero_le_bestStep with bestStep_le_amer establish an upper bound for all N, u, R, and K."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.premiumShare",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work (m-step barriers section).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines premiumShare J N u R K as (J - euro N u R K) / (amer N u R K - euro N u R K) for arbitrary J, N, u, R, and K with no hypotheses. Whenever amer N u R K = euro N u R K, Lean's real division by 0 returns 0. Strict positivity euro < amer is imposed inside shares and proved eventually along even indices in explicit_family."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.shares",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work (m-step barriers section).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines shares m as {x : Real | exists N u R K, 1 <= N and 1 < R and R < u and 0 < K and euro N u R K < amer N u R K and x = premiumShare (bestStep m N u R K) N u R K}. The parameter m : Nat carries no hypothesis (m = 0 is allowed in the definition), while the model admissibility and strict-premium conditions appear existentially inside the set. Sanity.shares_holds proves nonemptiness for 1 <= m and shares_subset proves containment in [0, 1]."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.rho",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work (m-step barriers section).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines rho m as sInf (shares m) for arbitrary m : Nat with no hypothesis on m. Lean's Real.sInf returns 0 if shares m is empty or not bounded below; shares_bddBelow proves a lower bound of 0 for all m and Sanity.shares_holds proves nonemptiness for 1 <= m. The theorem worst_case_share assumes 1 <= m for its pointwise bounds and takes Filter.liminf along Filter.atTop."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.stepConst",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work (Constants section).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines stepConst m as sSup {x : Real | exists v : Fin (m + 1) -> Real, v 0 = 0 and Monotone v and x = sum_{i : Fin m} 1 / 2 * (v i.succ ^ 2 - v i.castSucc ^ 2) * Real.exp (-v i.succ)}, assuming nothing about m : Nat (at m = 0 the empty sum is 0). Lean's Real.sSup returns 0 on empty or unbounded-above sets; here v = fun _ => 0 witnesses nonemptiness and step_sum_le_one bounds the set above by 1 for all m."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.familyU",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work (Main theorem, Part 3).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines familyU n as Real.exp (Real.exp (-(n : Real))) for every n : Nat with no hypothesis on n (including n = 0, where familyU 0 = Real.exp 1)."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.familyR",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work (Main theorem, Part 3).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines familyR n as Real.cosh (Real.exp (-(n : Real))) for every n : Nat with no hypothesis on n (including n = 0, where familyR 0 = Real.cosh 1). The theorems familyR_gt and explicit_family prove 1 < familyR n for every n : Nat."
+    },
+    {
+      "decl": "StepBarriersAmericanPutExactRate1M.familyK",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work (Main theorem, Part 3).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Defines familyK n as familyU n ^ (-((n : Int) ^ 4)) for every n : Nat with no hypothesis on n, using integer exponentiation (so at n = 0 the exponent is 0 and familyK 0 = 1)."
+    }
+  ]
+}

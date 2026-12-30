@@ -1,0 +1,314 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.IsStopping",
+      "type": "{N : ℕ} → ((Fin N → Bool) → ℕ) → Prop",
+      "value": "fun {N : ℕ} (tau : (Fin N → Bool) → ℕ) =>\n  (∀ (w : Fin N → Bool), tau w ≤ N) ∧ ∀ (w w' : Fin N → Bool), (∀ (i : Fin N), ↑i < tau w → w i = w' i) → tau w' = tau w",
+      "value_typed": "fun {N : ℕ} (tau : (Fin N → Bool) → ℕ) =>\n  (∀ (w : Fin N → Bool), tau w ≤ N) ∧\n    ∀ (w w' : Fin N → Bool), (∀ (i : Fin N), (↑i : ℕ) < tau w → w i = w' i) → tau w' = tau w"
+    },
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.amer",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (u R K : ℝ) =>\n  sSup\n    {x : ℝ |\n      ∃ (tau : (Fin N → Bool) → ℕ),\n        StepBarriersAmericanPutExactRate1M.IsStopping tau ∧ x = StepBarriersAmericanPutExactRate1M.value u R K tau}"
+    },
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.bestStep",
+      "type": "ℕ → ℕ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (m N : ℕ) (u R K : ℝ) =>\n  sSup\n    {x : ℝ |\n      ∃ (a : Fin m → ℕ) (b : Fin m → ℝ),\n        Monotone a ∧\n          (∀ (i : Fin m), a i ≤ N) ∧\n            (∀ (i : Fin m), 0 ≤ b i) ∧\n              x = StepBarriersAmericanPutExactRate1M.value u R K (StepBarriersAmericanPutExactRate1M.stepTime u a b)}"
+    },
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.bestStepAtZero",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (u R K : ℝ) =>\n  sSup\n    {x : ℝ |\n      ∃ (b : ℝ),\n        0 ≤ b ∧\n          x =\n            StepBarriersAmericanPutExactRate1M.value u R K\n              (StepBarriersAmericanPutExactRate1M.stepTime u (fun (x : Fin 1) => 0) fun (x : Fin 1) => b)}"
+    },
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.euro",
+      "type": "ℕ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (N : ℕ) (u R K : ℝ) => StepBarriersAmericanPutExactRate1M.value u R K fun (x : Fin N → Bool) => N"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.familyK",
+      "type": "ℕ → ℝ",
+      "value": "fun (n : ℕ) => StepBarriersAmericanPutExactRate1M.familyU n ^ (-↑n ^ 4)",
+      "value_typed": "fun (n : ℕ) => StepBarriersAmericanPutExactRate1M.familyU n ^ (-(↑n : ℤ) ^ 4)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.familyR",
+      "type": "ℕ → ℝ",
+      "value": "fun (n : ℕ) => Real.cosh (Real.exp (-↑n))",
+      "value_typed": "fun (n : ℕ) => Real.cosh (Real.exp (-(↑n : ℝ)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.familyU",
+      "type": "ℕ → ℝ",
+      "value": "fun (n : ℕ) => Real.exp (Real.exp (-↑n))",
+      "value_typed": "fun (n : ℕ) => Real.exp (Real.exp (-(↑n : ℝ)))"
+    },
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.payoff",
+      "type": "{N : ℕ} → ℝ → ℝ → ℝ → (Fin N → Bool) → ℕ → ℝ",
+      "value": "fun {N : ℕ} (u R K : ℝ) (w : Fin N → Bool) (t : ℕ) =>\n  (R ^ t)⁻¹ * max (K - StepBarriersAmericanPutExactRate1M.stock u w t) 0"
+    },
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.premiumShare",
+      "type": "ℝ → ℕ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (J : ℝ) (N : ℕ) (u R K : ℝ) =>\n  (J - StepBarriersAmericanPutExactRate1M.euro N u R K) /\n    (StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.euro N u R K)"
+    },
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.rho",
+      "type": "ℕ → ℝ",
+      "value": "fun (m : ℕ) => sInf (StepBarriersAmericanPutExactRate1M.shares m)"
+    },
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.shares",
+      "type": "ℕ → Set ℝ",
+      "value": "fun (m : ℕ) =>\n  {x : ℝ |\n    ∃ (N : ℕ) (u : ℝ) (R : ℝ) (K : ℝ),\n      1 ≤ N ∧\n        1 < R ∧\n          R < u ∧\n            0 < K ∧\n              StepBarriersAmericanPutExactRate1M.euro N u R K < StepBarriersAmericanPutExactRate1M.amer N u R K ∧\n                x =\n                  StepBarriersAmericanPutExactRate1M.premiumShare\n                    (StepBarriersAmericanPutExactRate1M.bestStep m N u R K) N u R K}"
+    },
+    {
+      "equations": [
+        {
+          "name": "StepBarriersAmericanPutExactRate1M.stepConst.eq_1",
+          "statement": "∀ (m : ℕ), StepBarriersAmericanPutExactRate1M.stepConst m = sSup {x : ℝ | ∃ (v : Fin (m + 1) → ℝ), v 0 = 0 ∧ Monotone v ∧ x = ∑ i : Fin m, 1 / 2 * (v i.succ ^ 2 - v i.castSucc ^ 2) * Real.exp (-v i.succ)}"
+        }
+      ],
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.stepConst",
+      "type": "ℕ → ℝ",
+      "value": "fun (m : ℕ) =>\n  sSup\n    {x : ℝ |\n      ∃ (v : Fin (m + 1) → ℝ),\n        v 0 = 0 ∧ Monotone v ∧ x = ∑ i : Fin m, 1 / 2 * (v i.succ ^ 2 - v i.castSucc ^ 2) * Real.exp (-v i.succ)}"
+    },
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.stepTime",
+      "type": "{N m : ℕ} → ℝ → (Fin m → ℕ) → (Fin m → ℝ) → (Fin N → Bool) → ℕ",
+      "value": "fun {N m : ℕ} (u : ℝ) (a : Fin m → ℕ) (b : Fin m → ℝ) (w : Fin N → Bool) =>\n  sInf\n    {t : ℕ |\n      t = N ∨\n        t < N ∧\n          ∃ (i : Fin m),\n            a i ≤ t ∧ (∀ (j : Fin m), a j ≤ t → j ≤ i) ∧ StepBarriersAmericanPutExactRate1M.stock u w t ≤ b i}"
+    },
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.stock",
+      "type": "{N : ℕ} → ℝ → (Fin N → Bool) → ℕ → ℝ",
+      "value": "fun {N : ℕ} (u : ℝ) (w : Fin N → Bool) (t : ℕ) => ∏ i : Fin N, if ↑i < t then if w i = true then u else u⁻¹ else 1",
+      "value_typed": "fun {N : ℕ} (u : ℝ) (w : Fin N → Bool) (t : ℕ) => ∏ i : Fin N, if (↑i : ℕ) < t then if w i = true then u else u⁻¹ else 1"
+    },
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.upProb",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (u R : ℝ) => (R - u⁻¹) / (u - u⁻¹)"
+    },
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.value",
+      "type": "{N : ℕ} → ℝ → ℝ → ℝ → ((Fin N → Bool) → ℕ) → ℝ",
+      "value": "fun {N : ℕ} (u R K : ℝ) (tau : (Fin N → Bool) → ℕ) =>\n  ∑ w : Fin N → Bool,\n    StepBarriersAmericanPutExactRate1M.weight u R w * StepBarriersAmericanPutExactRate1M.payoff u R K w (tau w)"
+    },
+    {
+      "kind": "def",
+      "name": "StepBarriersAmericanPutExactRate1M.weight",
+      "type": "{N : ℕ} → ℝ → ℝ → (Fin N → Bool) → ℝ",
+      "value": "fun {N : ℕ} (u R : ℝ) (w : Fin N → Bool) =>\n  ∏ i : Fin N,\n    if w i = true then StepBarriersAmericanPutExactRate1M.upProb u R\n    else 1 - StepBarriersAmericanPutExactRate1M.upProb u R"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.amer",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.bestStep",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.bestStepAtZero",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.explicit_family",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.m_step_barrier_loss",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.payoff",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.premiumShare",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.rho",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.stepConst",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.stepConst",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.stepConst_one",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.stepTime",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.stock",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.uniform_loss_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.upProb",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "StepBarriersAmericanPutExactRate1M.worst_case_share",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "StepBarriersAmericanPutExactRate1M.explicit_family",
+      "statement": "(∀ (n : ℕ), 1 < StepBarriersAmericanPutExactRate1M.familyR n ∧ StepBarriersAmericanPutExactRate1M.familyR n < StepBarriersAmericanPutExactRate1M.familyU n ∧ StepBarriersAmericanPutExactRate1M.upProb (StepBarriersAmericanPutExactRate1M.familyU n) (StepBarriersAmericanPutExactRate1M.familyR n) = 1 / 2) ∧ (∀ᶠ (k : ℕ) in Filter.atTop, StepBarriersAmericanPutExactRate1M.euro ((2 * k) ^ 6) (StepBarriersAmericanPutExactRate1M.familyU (2 * k)) (StepBarriersAmericanPutExactRate1M.familyR (2 * k)) (StepBarriersAmericanPutExactRate1M.familyK (2 * k)) < StepBarriersAmericanPutExactRate1M.amer ((2 * k) ^ 6) (StepBarriersAmericanPutExactRate1M.familyU (2 * k)) (StepBarriersAmericanPutExactRate1M.familyR (2 * k)) (StepBarriersAmericanPutExactRate1M.familyK (2 * k))) ∧ (∀ (m : ℕ), 1 ≤ m → Filter.Tendsto (fun (k : ℕ) => StepBarriersAmericanPutExactRate1M.premiumShare (StepBarriersAmericanPutExactRate1M.bestStep m ((2 * k) ^ 6) (StepBarriersAmericanPutExactRate1M.familyU (2 * k)) (StepBarriersAmericanPutExactRate1M.familyR (2 * k)) (StepBarriersAmericanPutExactRate1M.familyK (2 * k))) ((2 * k) ^ 6) (StepBarriersAmericanPutExactRate1M.familyU (2 * k)) (StepBarriersAmericanPutExactRate1M.familyR (2 * k)) (StepBarriersAmericanPutExactRate1M.familyK (2 * k))) Filter.atTop (nhds (StepBarriersAmericanPutExactRate1M.stepConst m))) ∧ Filter.Tendsto (fun (k : ℕ) => StepBarriersAmericanPutExactRate1M.premiumShare (StepBarriersAmericanPutExactRate1M.bestStepAtZero ((2 * k) ^ 6) (StepBarriersAmericanPutExactRate1M.familyU (2 * k)) (StepBarriersAmericanPutExactRate1M.familyR (2 * k)) (StepBarriersAmericanPutExactRate1M.familyK (2 * k))) ((2 * k) ^ 6) (StepBarriersAmericanPutExactRate1M.familyU (2 * k)) (StepBarriersAmericanPutExactRate1M.familyR (2 * k)) (StepBarriersAmericanPutExactRate1M.familyK (2 * k))) Filter.atTop (nhds 0) ∧ ∀ (c : ℝ), 0 < c → ∃ (N : ℕ) (u : ℝ) (R : ℝ) (K : ℝ), 1 ≤ N ∧ 1 < R ∧ R < u ∧ 0 < K ∧ StepBarriersAmericanPutExactRate1M.euro N u R K < StepBarriersAmericanPutExactRate1M.amer N u R K ∧ StepBarriersAmericanPutExactRate1M.bestStepAtZero N u R K - StepBarriersAmericanPutExactRate1M.euro N u R K < c * (StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.euro N u R K)",
+      "statement_sha256": "edf2bc1b6e3588be1a9e2a1d06dad19287dcf2e639fe115fd4ff09eb3bcb2904"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "StepBarriersAmericanPutExactRate1M.m_step_barrier_loss",
+      "statement": "(∃ (C : ℝ), 0 < C ∧ ∀ (m N : ℕ) (u R K : ℝ), 1 ≤ m → 1 ≤ N → 1 < R → R < u → 0 < K → StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.bestStep m N u R K ≤ C / ↑m * (StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.euro N u R K)) ∧ ∀ (ε : ℝ), 0 < ε → ∃ (M : ℕ), 1 ≤ M ∧ ∀ (m : ℕ), M ≤ m → ∃ (N : ℕ) (u : ℝ) (R : ℝ) (K : ℝ), 1 ≤ N ∧ 1 < R ∧ R < u ∧ 0 < K ∧ StepBarriersAmericanPutExactRate1M.euro N u R K < StepBarriersAmericanPutExactRate1M.amer N u R K ∧ (Real.pi - ε) / ↑m * (StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.euro N u R K) ≤ StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.bestStep m N u R K",
+      "statement_sha256": "ba529edeb6fb6c9e0dd6aaaf0cf49846737a0c338ee2556ac8b3b03916d3d17f",
+      "statement_typed": "(∃ (C : ℝ), 0 < C ∧ ∀ (m N : ℕ) (u R K : ℝ), 1 ≤ m → 1 ≤ N → 1 < R → R < u → 0 < K → StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.bestStep m N u R K ≤ C / (↑m : ℝ) * (StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.euro N u R K)) ∧ ∀ (ε : ℝ), 0 < ε → ∃ (M : ℕ), 1 ≤ M ∧ ∀ (m : ℕ), M ≤ m → ∃ (N : ℕ) (u : ℝ) (R : ℝ) (K : ℝ), 1 ≤ N ∧ 1 < R ∧ R < u ∧ 0 < K ∧ StepBarriersAmericanPutExactRate1M.euro N u R K < StepBarriersAmericanPutExactRate1M.amer N u R K ∧ (Real.pi - ε) / (↑m : ℝ) * (StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.euro N u R K) ≤ StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.bestStep m N u R K"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "StepBarriersAmericanPutExactRate1M.single_delayed_barrier_share",
+      "statement": "∀ (N : ℕ) (u R K : ℝ), 1 ≤ N → 1 < R → R < u → 0 < K → StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.euro N u R K ≤ 2 * ↑⌈2 * Real.exp 2400⌉₊ * (StepBarriersAmericanPutExactRate1M.bestStep 1 N u R K - StepBarriersAmericanPutExactRate1M.euro N u R K)",
+      "statement_sha256": "455138cc688a3ac2db221bec5698db8e9aaf14c16bfb344aa91c8f3583d6d4b3",
+      "statement_typed": "∀ (N : ℕ) (u R K : ℝ), 1 ≤ N → 1 < R → R < u → 0 < K → StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.euro N u R K ≤ 2 * (↑⌈2 * Real.exp 2400⌉₊ : ℝ) * (StepBarriersAmericanPutExactRate1M.bestStep 1 N u R K - StepBarriersAmericanPutExactRate1M.euro N u R K)"
+    },
+    {
+      "name": "StepBarriersAmericanPutExactRate1M.stepConst_one",
+      "statement": "StepBarriersAmericanPutExactRate1M.stepConst 1 = 2 / Real.exp 2",
+      "statement_sha256": "e507e8e3ffb358a7ded04adea99b3c0de2637268a6691bdd44f74ec3de4db08d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "StepBarriersAmericanPutExactRate1M.uniform_loss_bound",
+      "statement": "∀ (m N : ℕ) (u R K : ℝ), 1 ≤ m → 1 ≤ N → 1 < R → R < u → 0 < K → StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.bestStep m N u R K ≤ Real.exp 2400 / ↑m * (StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.euro N u R K)",
+      "statement_sha256": "7774cd3e075b2edf2b92f1b9361e8f46776fb39e6868f68aa0a0d9910f66b1da",
+      "statement_typed": "∀ (m N : ℕ) (u R K : ℝ), 1 ≤ m → 1 ≤ N → 1 < R → R < u → 0 < K → StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.bestStep m N u R K ≤ Real.exp 2400 / (↑m : ℝ) * (StepBarriersAmericanPutExactRate1M.amer N u R K - StepBarriersAmericanPutExactRate1M.euro N u R K)"
+    },
+    {
+      "name": "StepBarriersAmericanPutExactRate1M.value_order",
+      "statement": "∀ (m N : ℕ) (u R K : ℝ), 1 ≤ m → 1 ≤ N → 1 < R → R < u → 0 < K → IsGreatest {x : ℝ | ∃ (tau : (Fin N → Bool) → ℕ), StepBarriersAmericanPutExactRate1M.IsStopping tau ∧ x = StepBarriersAmericanPutExactRate1M.value u R K tau} (StepBarriersAmericanPutExactRate1M.amer N u R K) ∧ StepBarriersAmericanPutExactRate1M.euro N u R K ≤ StepBarriersAmericanPutExactRate1M.bestStep m N u R K ∧ StepBarriersAmericanPutExactRate1M.bestStep m N u R K ≤ StepBarriersAmericanPutExactRate1M.amer N u R K",
+      "statement_sha256": "6f3215283ca9c02ab2c2949864672bb203f5dacbde136a8403d48d2ec8f83ae4"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "StepBarriersAmericanPutExactRate1M.worst_case_share",
+      "statement": "(∀ (m : ℕ), 1 ≤ m → StepBarriersAmericanPutExactRate1M.rho m ≤ StepBarriersAmericanPutExactRate1M.stepConst m ∧ StepBarriersAmericanPutExactRate1M.stepConst m ≤ 1 - Real.exp (-3) / ↑m ∧ Real.exp (-3) / ↑m ≤ 1 - StepBarriersAmericanPutExactRate1M.rho m ∧ 1 - StepBarriersAmericanPutExactRate1M.rho m ≤ Real.exp 2400 / ↑m) ∧ Filter.liminf (fun (m : ℕ) => ↑(↑m * (1 - StepBarriersAmericanPutExactRate1M.stepConst m))) Filter.atTop ≤ Filter.liminf (fun (m : ℕ) => ↑(↑m * (1 - StepBarriersAmericanPutExactRate1M.rho m))) Filter.atTop ∧ ↑Real.pi ≤ Filter.liminf (fun (m : ℕ) => ↑(↑m * (1 - StepBarriersAmericanPutExactRate1M.stepConst m))) Filter.atTop",
+      "statement_sha256": "580b2e14e83d9ae7a0337abdd0f27665eb54a550b119b96c817cfddf8acf74a6",
+      "statement_typed": "(∀ (m : ℕ), 1 ≤ m → StepBarriersAmericanPutExactRate1M.rho m ≤ StepBarriersAmericanPutExactRate1M.stepConst m ∧ StepBarriersAmericanPutExactRate1M.stepConst m ≤ 1 - Real.exp (-3) / (↑m : ℝ) ∧ Real.exp (-3) / (↑m : ℝ) ≤ 1 - StepBarriersAmericanPutExactRate1M.rho m ∧ 1 - StepBarriersAmericanPutExactRate1M.rho m ≤ Real.exp 2400 / (↑m : ℝ)) ∧ Filter.liminf (fun (m : ℕ) => (↑((↑m : ℝ) * (1 - StepBarriersAmericanPutExactRate1M.stepConst m)) : EReal)) Filter.atTop ≤ Filter.liminf (fun (m : ℕ) => (↑((↑m : ℝ) * (1 - StepBarriersAmericanPutExactRate1M.rho m)) : EReal)) Filter.atTop ∧ (↑Real.pi : EReal) ≤ Filter.liminf (fun (m : ℕ) => (↑((↑m : ℝ) * (1 - StepBarriersAmericanPutExactRate1M.stepConst m)) : EReal)) Filter.atTop"
+    }
+  ]
+}

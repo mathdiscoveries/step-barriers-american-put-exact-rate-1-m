@@ -1,0 +1,162 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "bc60bceda1f47b86b8e2e289a37e4f3dbc07cd090c88207903f96899301a19f5",
+    "lake-manifest.json": "1cc2343bb77f3b3792f8fc35188ea5fdd3a793daf3e353d4cef57afa977184c3",
+    "lakefile.toml": "929312e6e3cb3db850960ff109a5c2b2c32a9895861410927de695f39d535224",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "0fbbff1b1a5a3d980327aefec99d663c64df04687b03e891bbed51d2659ec9a6",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.amer",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.bestStep",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.bestStepAtZero",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.explicit_family",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.m_step_barrier_loss",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.payoff",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.premiumShare",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.rho",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.stepConst",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.stepConst",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.stepConst_one",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.stepTime",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.stock",
+        "details": [
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.uniform_loss_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.upProb",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "StepBarriersAmericanPutExactRate1M.worst_case_share",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "StepBarriersAmericanPutExactRate1M.explicit_family": "True",
+      "StepBarriersAmericanPutExactRate1M.m_step_barrier_loss": "True",
+      "StepBarriersAmericanPutExactRate1M.single_delayed_barrier_share": "∃ (N : ℕ) (u : ℝ) (R : ℝ) (K : ℝ) (_ : 1 ≤ N) (_ : 1 < R) (_ : R < u) (_ : 0 < K), True",
+      "StepBarriersAmericanPutExactRate1M.stepConst_one": "True",
+      "StepBarriersAmericanPutExactRate1M.uniform_loss_bound": "∃ (m : ℕ) (N : ℕ) (u : ℝ) (R : ℝ) (K : ℝ) (_ : 1 ≤ m) (_ : 1 ≤ N) (_ : 1 < R) (_ : R < u) (_ : 0 < K), True",
+      "StepBarriersAmericanPutExactRate1M.value_order": "∃ (m : ℕ) (N : ℕ) (u : ℝ) (R : ℝ) (K : ℝ) (_ : 1 ≤ m) (_ : 1 ≤ N) (_ : 1 < R) (_ : R < u) (_ : 0 < K), True",
+      "StepBarriersAmericanPutExactRate1M.worst_case_share": "True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "StepBarriersAmericanPutExactRate1M.explicit_family": "edf2bc1b6e3588be1a9e2a1d06dad19287dcf2e639fe115fd4ff09eb3bcb2904",
+      "StepBarriersAmericanPutExactRate1M.m_step_barrier_loss": "ba529edeb6fb6c9e0dd6aaaf0cf49846737a0c338ee2556ac8b3b03916d3d17f",
+      "StepBarriersAmericanPutExactRate1M.single_delayed_barrier_share": "455138cc688a3ac2db221bec5698db8e9aaf14c16bfb344aa91c8f3583d6d4b3",
+      "StepBarriersAmericanPutExactRate1M.stepConst_one": "e507e8e3ffb358a7ded04adea99b3c0de2637268a6691bdd44f74ec3de4db08d",
+      "StepBarriersAmericanPutExactRate1M.uniform_loss_bound": "7774cd3e075b2edf2b92f1b9361e8f46776fb39e6868f68aa0a0d9910f66b1da",
+      "StepBarriersAmericanPutExactRate1M.value_order": "6f3215283ca9c02ab2c2949864672bb203f5dacbde136a8403d48d2ec8f83ae4",
+      "StepBarriersAmericanPutExactRate1M.worst_case_share": "580b2e14e83d9ae7a0337abdd0f27665eb54a550b119b96c817cfddf8acf74a6"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "StepBarriersAmericanPutExactRate1M"
+}

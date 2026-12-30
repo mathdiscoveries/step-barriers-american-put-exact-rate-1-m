@@ -1,0 +1,135 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Step barriers for the American put: exact rate 1/m",
+  "description": "An American put can be exercised early, and the early exercise premium is its excess value over the European put. Take the binomial model with initial price 1, N ≥ 1 independent moves u or 1/u, up-probability (R − 1/u)/(u − 1/u), interest factor R per step, 1 < R < u, and strike K > 0. For every m ≥ 1 the best exercise barrier with m constant steps, fixed in advance, loses at most e^2400/m times the premium. The order 1/m is optimal: for every ε > 0 and all large m some model with positive premium has a loss of at least (π − ε)/m times the premium. In an explicit family of models the share recovered by the best m-step barrier tends to a constant c_m, with c_1 = 2/e², and the share recovered by the best constant barrier active from the start tends to 0. Lean proves all 7 compared statements without external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "American put",
+    "early exercise premium",
+    "exercise boundary",
+    "binomial model",
+    "optimal stopping",
+    "step barrier",
+    "q-fin.PR",
+    "math.PR",
+    "q-fin.MF",
+    "MSC 2020: 91G20",
+    "MSC 2020: 60G40",
+    "MSC 2020: 60G50",
+    "MSC 2020: 91G60"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25785843",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/step-barriers-american-put-exact-rate-1-m",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://derivativesacademy.com/storage/uploads/files/modules/resources/1703192811_bjerksund_stensland_2002_closed_form_valuation_of_american_options.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.gerad.ca/en/papers/G-2013-30",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1111/j.0391-5026.2004.00138.x",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jbankfin.2009.07.004",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1111/j.1467-9965.1992.tb00040.x",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3390/math13020213",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.frl.2026.109843",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2139/ssrn.966055",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://gupea.ub.gu.se/handle/2077/53108",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1093/rfs/9.4.1211",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1093/rfs/11.3.627",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.1091878",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1002.0979",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/0304-405X(79)90015-1",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0956-5221(93)90009-H",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.najef.2024.102227",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/S1446181110000854",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/1527125.1527138",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

@@ -1,0 +1,778 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "f8e07b6668c7700ce4994b6b5b6cb498ac24c7339fc14781ec7ab17223e3e283",
+      "source_lines": 10,
+      "reader_sha256": "3671ee778f41c6a19a7046b81e814d9c9008af24e0acca495958f14df92668c9",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "7b0db029847d39ef173bb0106b249f7ad4a555943ecad03fe95917501ef26c90",
+      "source_lines": 152,
+      "reader_sha256": "835a0f8594c5b9ff849c62cdadc7a56828a73cacc711c72254e23f87c5a544ea",
+      "reader_lines": 154,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "StepBarriersAmericanPutExactRate1M/Bridge.lean",
+      "source_sha256": "d148cd8416e923104d66161bd4b17df24728774555945a09ff9b94aae3dcce50",
+      "source_lines": 483,
+      "reader_sha256": "d148cd8416e923104d66161bd4b17df24728774555945a09ff9b94aae3dcce50",
+      "reader_lines": 483,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "6fc61b7bc6f885c83b5e5b0483a677149d336d325c300aff5af48e83d59f5d2a",
+      "dossier_code_sha256": "ace73d02c1c0581836e394a5c567e2f3855d9ca3a8c0c0072ebbbe19cfdd4bd1",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "mod_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          288,
+          false,
+          "decl_doc"
+        ],
+        [
+          295,
+          false,
+          "mod_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ],
+        [
+          333,
+          false,
+          "decl_doc"
+        ],
+        [
+          335,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "StepBarriersAmericanPutExactRate1M/Defs.lean",
+      "source_sha256": "dbeb521391684a4514df6aa38526dbb6761b8f842753add80fb96b3c27780a9b",
+      "source_lines": 134,
+      "reader_sha256": "dbeb521391684a4514df6aa38526dbb6761b8f842753add80fb96b3c27780a9b",
+      "reader_lines": 134,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "be043f55a6eaeeab9234f546d505df69e867a60b10bc7711334b301259018372",
+      "dossier_code_sha256": "53a9ef7b18bc38a4226ccce2c91de5552522fb506d0125e58717940c58cc98e0",
+      "dossier_doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "mod_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "mod_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "StepBarriersAmericanPutExactRate1M/Fair.lean",
+      "source_sha256": "91690cb180727598703ad2b0149fb49fef251ab0f95d01d3743b20f188ead10f",
+      "source_lines": 374,
+      "reader_sha256": "91690cb180727598703ad2b0149fb49fef251ab0f95d01d3743b20f188ead10f",
+      "reader_lines": 374,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5a543b987c91f6697d600f5c1c1226c6866cd3d7b2597a939b5727f03fa26f23",
+      "dossier_code_sha256": "c89736f9025c0100aa07a748dc4946c5f902f2be8d5c921f2cbec74080a605b1",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "mod_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          128,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          291,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "StepBarriersAmericanPutExactRate1M/FamilyLower.lean",
+      "source_sha256": "836d0e2ea6a7782fbafeccf7ab20aea3702b7601dd459e8ea2848debbd31b94c",
+      "source_lines": 392,
+      "reader_sha256": "836d0e2ea6a7782fbafeccf7ab20aea3702b7601dd459e8ea2848debbd31b94c",
+      "reader_lines": 392,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f9d751e1f12ea96db071ca1db1d0c5860d629a1bf3dce343405478c8612d8b27",
+      "dossier_code_sha256": "ac9e890ceb913cb455e6456aa2e015aaffe4fb89e34fcc7ca71f6769c8e89458",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "StepBarriersAmericanPutExactRate1M/Hit.lean",
+      "source_sha256": "cfd7c07a3cb7e141ccf42296a91db7823a8fc3b0b743b1b4d32fab7cbd08c2ae",
+      "source_lines": 380,
+      "reader_sha256": "cfd7c07a3cb7e141ccf42296a91db7823a8fc3b0b743b1b4d32fab7cbd08c2ae",
+      "reader_lines": 380,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "191a270489c0961605a08d895849213137c67ab2f5464230755314f2d7ac895f",
+      "dossier_code_sha256": "2d08d0217fe4d935d2dfa7934a19afb24f7480b578a1b9120ea5fadcd2c4dc4e",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "mod_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          249,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "StepBarriersAmericanPutExactRate1M/Main.lean",
+      "source_sha256": "60f6c12bd1d4c241ace81a56913d346f175b66ecd7e04a7f82dd0f89edaaa5b2",
+      "source_lines": 159,
+      "reader_sha256": "60f6c12bd1d4c241ace81a56913d346f175b66ecd7e04a7f82dd0f89edaaa5b2",
+      "reader_lines": 159,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ea09488c24c376887b94e384c72a8710bb00b1cb8ab851adb83bf8a0e31b0b5f",
+      "dossier_code_sha256": "b923ffa3ea85a066d742d9097c687a4b86a0f2a2f821c327a6dd07d1ab7ccbac",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "StepBarriersAmericanPutExactRate1M/Region.lean",
+      "source_sha256": "ff183e3b7a5acb46641c5cae3314e348cb043631e7332f3203a2a56f528c5150",
+      "source_lines": 659,
+      "reader_sha256": "ff183e3b7a5acb46641c5cae3314e348cb043631e7332f3203a2a56f528c5150",
+      "reader_lines": 659,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "9de1c32d1fd8c4c9b9018fab81f840f675c5d5df847d8238193220d09d642873",
+      "dossier_code_sha256": "4570c8128ed935fa1a3a2342b0ee12bd6c41763dd652a6073a8c374cf3e8aff0",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          332,
+          false,
+          "decl_doc"
+        ],
+        [
+          360,
+          false,
+          "mod_doc"
+        ],
+        [
+          360,
+          false,
+          "decl_doc"
+        ],
+        [
+          405,
+          false,
+          "decl_doc"
+        ],
+        [
+          424,
+          false,
+          "decl_doc"
+        ],
+        [
+          459,
+          false,
+          "decl_doc"
+        ],
+        [
+          521,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "StepBarriersAmericanPutExactRate1M/Sanity.lean",
+      "source_sha256": "5e7998a26ef775c1609d3903bd0bc30caa6ef804675f68a2ae96e23c749fa4bb",
+      "source_lines": 259,
+      "reader_sha256": "5e7998a26ef775c1609d3903bd0bc30caa6ef804675f68a2ae96e23c749fa4bb",
+      "reader_lines": 259,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "d524842f561b7ab6b2f2fa3682e581a903a18e5a1e0a77349ea7ebd562894bbc",
+      "dossier_code_sha256": "dfee583a123ee85dce51dd4912de5e94fe8c8d51f464dd30998cecfaa349a2e1",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "mod_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "mod_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "mod_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "mod_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "StepBarriersAmericanPutExactRate1M/fidelity-packet-record.json",
+      "source_sha256": "cedeb41f6a8e7a2ffd54f3cb26c10a068c92cabdec839ff42bba088734e10113",
+      "source_lines": 167,
+      "reader_sha256": "fd99f5389a89a27970e474e49857e2aa250317d67673c2d04e0e8cb9e4adc69e",
+      "reader_lines": 162,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "StepBarriersAmericanPutExactRate1M/fidelity.json",
+      "source_sha256": "843302f645836a7f49c715def6294263539a788ef694d42f140c7ac65651a097",
+      "source_lines": 405,
+      "reader_sha256": "99f9853056259a190983319fe3ea952c5a2348b4a05abc9cc334abd81eed2605",
+      "reader_lines": 387,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "StepBarriersAmericanPutExactRate1M/receipt.json",
+      "source_sha256": "34e9ec5af9fe9330545f70863919b5883b81bd34b5934a8701fd217742718af5",
+      "source_lines": 3814,
+      "reader_sha256": "c7ca387b6db8e9565cb84388d0e636f4ebfdf8d6925f817ad19e94760740896e",
+      "reader_lines": 3479,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "e0d110a970e8e225f9cb014547a58f0287588ef922f5d15ee78823d4b1bedd7a",
+      "source_lines": 282,
+      "reader_sha256": "69cda9c8c974c6ecd2f6d3aecceeadca2607e020b5cdc572e674d7f7bc668580",
+      "reader_lines": 282,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "sources/litsearch.md",
+      "source_sha256": "f575cfa4d42e1f88f7685633d197f5127ecbb416aabddf06815b232bcc11ad26",
+      "source_lines": 81,
+      "reader_sha256": "389e2dcef01d260fa4ea092e6b9c966c8fb8e97a99eb8b3c76f7c4cf8d433975",
+      "reader_lines": 83,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

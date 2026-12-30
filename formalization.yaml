@@ -1,0 +1,282 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Step barriers for the American put: exact rate 1/m"
+  description: "An American put can be exercised early, and the early exercise premium is its excess value over the European put. Take the binomial model with initial price 1, N ≥ 1 independent moves u or 1/u, up-probability (R − 1/u)/(u − 1/u), interest factor R per step, 1 < R < u, and strike K > 0. For every m ≥ 1 the best exercise barrier with m constant steps, fixed in advance, loses at most e^2400/m times the premium. The order 1/m is optimal: for every ε > 0 and all large m some model with positive premium has a loss of at least (π − ε)/m times the premium. In an explicit family of models the share recovered by the best m-step barrier tends to a constant c_m, with c_1 = 2/e², and the share recovered by the best constant barrier active from the start tends to 0. Lean proves all 7 compared statements without external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/step-barriers-american-put-exact-rate-1-m"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["q-fin.PR", "math.PR", "q-fin.MF"]
+  msc2020: ["91G20", "60G40", "60G50", "91G60"]
+
+sources:
+  - title: "Step barriers for the American put: exact rate 1/m"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25785843"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25785843"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The statement and the written proof of this package. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/step-barriers-american-put-exact-rate-1-m."
+  - title: "Option Pricing: A Simplified Approach"
+    authors: ["John C. Cox", "Stephen A. Ross", "Mark Rubinstein"]
+    id: "https://doi.org/10.1016/0304-405X(79)90015-1"
+    type: paper
+    location: "Journal of Financial Economics 7 (1979), 229-263"
+    relationship: background
+    author_endorsement: n/a
+    note: "Binomial pricing model with risk-neutral probabilities."
+  - title: "Closed-form approximation of American options"
+    authors: ["Petter Bjerksund", "Gunnar Stensland"]
+    id: "https://doi.org/10.1016/0956-5221(93)90009-H"
+    type: paper
+    location: "Scandinavian Journal of Management 9 (1993), S87-S99"
+    relationship: background
+    author_endorsement: n/a
+    note: "Lower pricing bound from exercise at a flat barrier. Not opened; known through the authors' paper of 2002."
+  - title: "Closed Form Valuation of American Options"
+    authors:
+      - "Petter Bjerksund"
+      - "Gunnar Stensland"
+    id: "https://derivativesacademy.com/storage/uploads/files/modules/resources/1703192811_bjerksund_stensland_2002_closed_form_valuation_of_american_options.pdf"
+    type: paper
+    location: "Discussion paper (2002)"
+    relationship: background
+    author_endorsement: n/a
+    note: "A lower bound for the price from two time periods, each with a flat exercise boundary. The accuracy is tested numerically."
+  - title: "An Efficient Numerical Method for Pricing Long-Maturity American Put Options"
+    authors:
+      - "Ali Boudhina"
+      - "Michèle Breton"
+    id: "https://www.gerad.ca/en/papers/G-2013-30"
+    type: paper
+    location: "Les Cahiers du GERAD G-2013-30, Section 3.3"
+    relationship: background
+    author_endorsement: n/a
+    note: "Compares barriers that are chosen at the start with barriers that are chosen again after each observation of the price. It orders the values and gives no rate for barriers fixed in advance."
+  - title: "Analytical American Option Pricing: The Flat-Barrier Lower Bound"
+    authors:
+      - "Alessandro Sbuelz"
+    id: "https://doi.org/10.1111/j.0391-5026.2004.00138.x"
+    type: paper
+    location: "Economic Notes 33 (2004), 399-413; read in the version of June 2004"
+    relationship: background
+    author_endorsement: n/a
+    note: "One flat barrier in the Black–Scholes model."
+  - title: "Tight bounds on American option prices"
+    authors:
+      - "San-Lin Chung"
+      - "Mao-Wei Hung"
+      - "Jr-Yan Wang"
+    id: "https://doi.org/10.1016/j.jbankfin.2009.07.004"
+    type: paper
+    location: "Journal of Banking & Finance 34 (2010), 77-89"
+    relationship: background
+    author_endorsement: n/a
+    note: "Price bounds from an exponential approximation of the exercise boundary."
+  - title: "Alternative Characterizations of American Put Options"
+    authors:
+      - "Peter Carr"
+      - "Robert Jarrow"
+      - "Ravi Myneni"
+    id: "https://doi.org/10.1111/j.1467-9965.1992.tb00040.x"
+    type: paper
+    location: "Mathematical Finance 2 (1992), 87-106"
+    relationship: background
+    author_endorsement: n/a
+    note: "Decomposes the American put into the European put and the early exercise premium, in a diffusion model."
+  - title: "Convergence Speed of Bermudan, Randomized Bermudan, and Canadian Options"
+    authors:
+      - "Guillaume Leduc"
+    id: "https://doi.org/10.3390/math13020213"
+    type: paper
+    location: "Mathematics 13 (2025), 213, Theorem 2 and Corollary 1"
+    relationship: background
+    author_endorsement: n/a
+    note: "An absolute error of order 1/n for exercise restricted to n dates. The same argument gives an absolute error of at most 3KN log(R)/m for m-step schedules in the tree of this work, a remark that is not formalized. The loss is not measured against the early exercise premium."
+  - title: "A first-touch approach to American option valuation with piecewise linear boundaries"
+    authors:
+      - "Hangsuck Lee"
+      - "Byungdoo Kong"
+      - "Minha Lee"
+      - "Hongjun Ha"
+    id: "https://doi.org/10.1016/j.frl.2026.109843"
+    type: paper
+    location: "Finance Research Letters 98 (2026), 109843"
+    relationship: background
+    author_endorsement: n/a
+    note: "Values a given piecewise linear exercise boundary."
+  - title: "Pricing American Options under Stochastic Volatility and Stochastic Interest Rates"
+    authors:
+      - "Alexey Medvedev"
+      - "Olivier Scaillet"
+    id: "https://doi.org/10.2139/ssrn.966055"
+    type: paper
+    location: "SSRN preprint (2007)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Pricing formulas from an expansion for short maturities."
+  - title: "On the Significance of Capturing the Early Exercise Boundary for the American Put Price"
+    authors:
+      - "Kushtrim Bajqinca"
+    id: "https://gupea.ub.gu.se/handle/2077/53108"
+    type: other
+    location: "Master's thesis, University of Gothenburg (2017)"
+    relationship: background
+    author_endorsement: n/a
+    note: "A numerical comparison of approximations of the exercise boundary."
+  - title: "American Option Valuation: New Bounds, Approximations, and a Comparison of Existing Methods"
+    authors:
+      - "Mark Broadie"
+      - "Jerome Detemple"
+    id: "https://doi.org/10.1093/rfs/9.4.1211"
+    type: paper
+    location: "Review of Financial Studies 9 (1996), 1211-1250"
+    relationship: background
+    author_endorsement: n/a
+    note: "Price approximations from a lower bound and an upper bound."
+  - title: "Pricing an American Option by Approximating Its Early Exercise Boundary as a Multipiece Exponential Function"
+    authors:
+      - "Nengjiu Ju"
+    id: "https://doi.org/10.1093/rfs/11.3.627"
+    type: paper
+    location: "Review of Financial Studies 11 (1998), 627-646; abstract"
+    relationship: background
+    author_endorsement: n/a
+    note: "A boundary with several exponential pieces, and extrapolation. Only the abstract was read."
+  - title: "Numerical Methods versus Bjerksund and Stensland Approximations for American Options Pricing"
+    authors:
+      - "Branka Marasovic"
+      - "Zdravka Aljinovic"
+      - "Tea Poklepovic"
+    id: "https://doi.org/10.5281/zenodo.1091878"
+    type: paper
+    location: "International Journal of Economics and Management Engineering 8(4) (2014), 1023-1031; Zenodo record 1091878"
+    relationship: background
+    author_endorsement: n/a
+    note: "Compares numerical methods with the approximations of Bjerksund and Stensland at approximately matched times: the numerical methods are limited to less than one second (Section V, p. 1027). Zenodo record 2655441 holds only the abstract for the conference ICEM 2014."
+  - title: "Comparison of numerical and analytical approximations of the early exercise boundary of American put options"
+    authors:
+      - "Martin Lauko"
+      - "Daniel Sevcovic"
+    id: "https://doi.org/10.1017/S1446181110000854"
+    type: paper
+    location: "ANZIAM Journal 51 (2010), 430-448; preprint arXiv:1002.0979"
+    relationship: background
+    author_endorsement: n/a
+    note: "Equation (5.4) divides the loss from an approximate boundary by the American minus European price. Figure 6 evaluates this ratio numerically at the optimal exercise boundary in a diffusion."
+
+  - title: "Valuing American options using multi-step rebate options"
+    authors: ["Hangsuck Lee", "Hongjun Ha", "Gaeun Lee", "Minha Lee"]
+    id: "https://doi.org/10.1016/j.najef.2024.102227"
+    type: paper
+    location: "North American Journal of Economics and Finance 74 (2024), 102227"
+    relationship: background
+    author_endorsement: n/a
+    note: "Multistep exercise rebates."
+
+  - title: "A Formally Verified Library of Mathematical Finance in Lean 4"
+    authors: ["Raphael Coelho"]
+    id: "https://arxiv.org/abs/2606.01356"
+    type: paper
+    location: "arXiv:2606.01356 (2026)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related formal finance library."
+
+  - title: "Theory of the Hypervolume Indicator: Optimal μ-Distributions and the Choice of the Reference Point"
+    authors: ["Anne Auger", "Johannes Bader", "Dimo Brockhoff", "Eckart Zitzler"]
+    id: "https://doi.org/10.1145/1527125.1527138"
+    type: paper
+    location: "Proceedings of the Tenth ACM SIGEVO Workshop on Foundations of Genetic Algorithms (2009), 87-102; read in the authors' manuscript, HAL inria-00430540v1"
+    relationship: background
+    author_endorsement: n/a
+    note: "For a bounded decreasing front, Theorem 7 proposes a point density proportional to the square root of the absolute slope. Footnote 2 identifies a heuristic step in the limiting argument. The barrier deficit bound here uses a direct partition estimate."
+  - title: "On the binomial approximation of the American put"
+    authors:
+      - "Damien Lamberton"
+    id: "arXiv:1802.05614"
+    type: paper
+    location: "https://arxiv.org/abs/1802.05614"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "StepBarriersAmericanPutExactRate1M"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "StepBarriersAmericanPutExactRate1M/Verify.lean"
+  sanity_file: "StepBarriersAmericanPutExactRate1M/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 7
+  exact_claims: 7
+  total_claims: 7
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations:
+  - title: "A Formally Verified Library of Mathematical Finance in Lean 4"
+    id: "https://arxiv.org/abs/2606.01356"
+    relationship: independent
+    note: "By Raphael Coelho. The paper lists the Snell envelope of the binomial tree and American options as its value. Restricted exercise rules are not mentioned there. No code is shared."
+  - title: "AmericanPutConvexity"
+    id: "https://github.com/robertmartin8/AmericanPutConvexity"
+    relationship: independent
+    note: "By Robert Martin. Lean proofs on the exercise boundary of the American put in the Black–Scholes model, among them the convexity of its logarithm. No code is shared."
+
+status:
+  scope: "All 7 compared statements. None of them has an external hypothesis."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the proofs and reports the axioms of the compared statements."
+      prompting_notes: "The statements and the proofs were written from the source statement and its written proof."
+  spend_usd: "not tracked"
+  notes: "AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The human author built and operated the automated workflow and oversees release decisions. The Lean 4 kernel checked the library and Verify.lean reported the axioms. Challenge.lean contains sorry placeholders for the comparator. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "The model is a finite sum over the 2^N paths with product weights, and a stopping time is a function on paths that does not look ahead. The lower limits are taken in the extended reals. The parameters of the explicit family are defined for every natural number n, and its limits are stated along n = 2k. The proofs differ from the written proof in several places, for example in the bookkeeping of the loss and in the estimates for the last position of the walk."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "StepBarriersAmericanPutExactRate1M"
+  theorems:
+    - name: "m_step_barrier_loss"
+      informal: "(1) There is one constant C > 0 such that A − J_m ≤ (C/m)(A − E_N) for all integers m, N ≥ 1, all real 1 < R < u and all K > 0. (2) For every ε > 0 there is an integer M ≥ 1 such that for every m ≥ M some model with N ≥ 1, 1 < R < u, K > 0 and A > E_N satisfies A − J_m ≥ ((π − ε)/m)(A − E_N)."
+    - name: "value_order"
+      informal: "For all integers m, N ≥ 1, all real 1 < R < u and all K > 0, A is the maximum of E[Z_τ] over the stopping times τ with values in {0, …, N}, and E_N ≤ J_m ≤ A."
+    - name: "uniform_loss_bound"
+      informal: "For all integers m, N ≥ 1, all real 1 < R < u and all K > 0, A − J_m ≤ (e^2400/m)(A − E_N)."
+    - name: "worst_case_share"
+      informal: "For every m ≥ 1, ρ_m ≤ c_m ≤ 1 − e^(−3)/m and e^(−3)/m ≤ 1 − ρ_m ≤ e^2400/m. As m → ∞, liminf m(1 − ρ_m) ≥ liminf m(1 − c_m) ≥ π, with lower limits in the extended reals."
+    - name: "stepConst_one"
+      informal: "c_1 = 2/e²."
+    - name: "explicit_family"
+      informal: "For even n ≥ 2 let N = n^6, u = exp(e^(−n)), R = cosh(e^(−n)) and K = u^(−n^4). Then 1 < R < u, and an up-move has probability 1/2. The theorem states these two facts for every natural number n. As n → ∞ through the even integers, A > E_N for all large n, (J_m − E_N)/(A − E_N) → c_m for every fixed m ≥ 1, and (J_1^0 − E_N)/(A − E_N) → 0. So for every c > 0 some model with N ≥ 1, 1 < R < u, K > 0 and A > E_N has J_1^0 − E_N < c(A − E_N)."
+    - name: "single_delayed_barrier_share"
+      informal: "For all integers N ≥ 1, all real 1 < R < u and all K > 0, A − E_N ≤ 2⌈2e^2400⌉(J_1 − E_N)."

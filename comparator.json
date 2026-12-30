@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "StepBarriersAmericanPutExactRate1M.m_step_barrier_loss",
+    "StepBarriersAmericanPutExactRate1M.value_order",
+    "StepBarriersAmericanPutExactRate1M.uniform_loss_bound",
+    "StepBarriersAmericanPutExactRate1M.worst_case_share",
+    "StepBarriersAmericanPutExactRate1M.stepConst_one",
+    "StepBarriersAmericanPutExactRate1M.explicit_family",
+    "StepBarriersAmericanPutExactRate1M.single_delayed_barrier_share"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
